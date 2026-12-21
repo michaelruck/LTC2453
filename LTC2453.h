@@ -28,7 +28,7 @@ class LTC2453{
 		
 	private:
 		int LTC2453_Addr = 0b0010100;
-		long millis_born = 0;
+		unsigned long millis_born = 0;
 };
 
 #endif
