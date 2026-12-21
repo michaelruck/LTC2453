@@ -36,19 +36,6 @@ int16_t LTC2453::read(){
 }
 
 float LTC2453::readVoltage(){
-  int reading_ = 0;
-	
-  Wire.requestFrom(LTC2453_Addr, 2);
-
-  if (2 <= Wire.available() && millis_born + 20 <= millis()) { // if two bytes were received AND reading is outdated
-    reading_ = Wire.read();  // receive high byte (overwrites previous reading)
-    reading_ = reading_ << 8;    // shift high byte to be high 8 bits
-    reading_ |= Wire.read(); // receive low byte as lower 8 bits
-	millis_born = millis();	// save timestamp
-    reading_ = reading_ - 0x8000; // move result by 0x8000 for correct zero point
-	voltage = ((float)reading_ / 0x8000) * Vref;	//calculate differential voltage
-	reading = reading_;
-  } 
-  
-  return voltage;
+  read();          // fetches a new value (or keeps the last one within 20 ms)
+  return voltage;  // the real voltage in V, not the raw value
 }
