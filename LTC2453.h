@@ -3,7 +3,7 @@ LTC2453
 Ultra-Tiny, Differential, 16-Bit DeltaSigma ADC With I2C Interface.
 
 Michael Ruck 29.02.2016
-michael@ruck.com
+michael.ruck@marsgasse.com
 */
 
 #ifndef LTC2453_H
