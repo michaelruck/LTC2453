@@ -22,7 +22,7 @@ int16_t LTC2453::read(){
 	
   Wire.requestFrom(LTC2453_Addr, 2);
 
-  if (2 <= Wire.available() && millis_born + 20 <= millis()) { // if two bytes were received AND reading is outdated
+  if (2 <= Wire.available() && (millis() - millis_born) >= 20) { // if two bytes were received AND reading is outdated
     reading_ = Wire.read();  // receive high byte (overwrites previous reading)
     reading_ = reading_ << 8;    // shift high byte to be high 8 bits
     reading_ |= Wire.read(); // receive low byte as lower 8 bits
