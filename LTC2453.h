@@ -22,7 +22,7 @@ class LTC2453{
 		operator int16_t(void) {
 			return read();
 		};*/
-		int reading = 0;
+		int16_t reading = 0;
 		float readVoltage(void);
 		int instanceCount=0;
 		
